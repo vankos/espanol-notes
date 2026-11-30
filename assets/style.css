@@ -234,6 +234,7 @@ em {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
+  min-width: 0;
   color: var(--ink);
   font-family: var(--font-serif);
   font-weight: 700;
@@ -241,7 +242,16 @@ em {
   text-decoration: none;
 }
 
+@media (max-width: 24rem) {
+  /* узкие телефоны: название чуть мельче, высота шапки не растёт */
+  .brand {
+    font-size: var(--fs-sm);
+    line-height: 1.25;
+  }
+}
+
 .brand-mark {
+  flex: none;
   display: inline-grid;
   place-items: center;
   width: 1.75rem;
@@ -258,6 +268,7 @@ em {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
+  flex: none;
   min-height: 2.75rem;
   padding-inline: var(--sp-2);
   margin-inline-end: calc(-1 * var(--sp-2));
@@ -265,6 +276,7 @@ em {
   font-size: var(--fs-sm);
   font-weight: 550;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .back-link:hover {
