@@ -1,0 +1,345 @@
+/* Español en marcha 1 — конспекты уроков
+   Мобильный first, без внешних зависимостей. */
+
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #23201b;
+  --muted: #6b6459;
+  --line: #e4e0d8;
+  --accent: #b3452b;
+  --accent-soft: #f6e7e2;
+  --es: #8a4b12;
+  --radius: 12px;
+  --measure: 44rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171613;
+    --surface: #201e1a;
+    --text: #ece8e0;
+    --muted: #a49c8f;
+    --line: #34302a;
+    --accent: #e37b5c;
+    --accent-soft: #2e211c;
+    --es: #e2a668;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 1.25rem 1rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+/* Шапка */
+
+.site-header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+}
+
+.site-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.site-header .subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.site-header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Список уроков */
+
+.lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lessons li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+}
+
+.lessons a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.lessons a:hover .lesson-title,
+.lessons a:focus-visible .lesson-title {
+  color: var(--accent);
+}
+
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+
+.lesson-date {
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-title {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  transition: color 0.15s ease;
+}
+
+.lesson-summary {
+  margin: 0.3rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* Пустое состояние */
+
+.empty {
+  background: var(--accent-soft);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.empty .empty-title {
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+/* Подвал */
+
+.site-footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Страница урока */
+
+.lesson-header {
+  margin-bottom: 1.5rem;
+}
+
+.lesson-header h1 {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 1.4375rem;
+  line-height: 1.25;
+}
+
+.lesson-header .lesson-date {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.lesson-page h2 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.lesson-page h3 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lesson-page p {
+  margin: 0.6rem 0;
+}
+
+.lesson-page ul,
+.lesson-page ol {
+  margin: 0.6rem 0;
+  padding-left: 1.25rem;
+}
+
+.lesson-page li {
+  margin: 0.3rem 0;
+}
+
+em {
+  font-style: normal;
+  color: var(--es);
+  font-weight: 500;
+}
+
+/* Словарь */
+
+.vocab {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.6rem 0 1rem;
+  font-size: 0.9375rem;
+}
+
+.vocab th,
+.vocab td {
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.vocab th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.vocab td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--es);
+}
+
+/* Примеры и цитаты */
+
+blockquote {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+}
+
+blockquote p {
+  margin: 0.2rem 0;
+}
+
+blockquote .translation {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Пометки */
+
+.callout {
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.9375rem;
+}
+
+.callout p:first-child {
+  margin-top: 0;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  vertical-align: 0.1em;
+}
+
+.mistake {
+  color: var(--accent);
+}
+
+.correct {
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Ссылки в тексте */
+
+.lesson-page a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 40rem) {
+  body {
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .site-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .lesson-header h1 {
+    font-size: 1.75rem;
+  }
+}
