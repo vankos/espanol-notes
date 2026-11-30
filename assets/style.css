@@ -1,32 +1,101 @@
 /* Español en marcha 1 — конспекты уроков
-   Мобильный first, без внешних зависимостей. */
+   Дизайн-система: mobile first, без внешних зависимостей и шрифтов.
+   Разметку и классы для новых уроков см. в AUTHORING.md. */
+
+/* ---------------------------------------------------------------
+   1. Токены
+   --------------------------------------------------------------- */
 
 :root {
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --text: #23201b;
-  --muted: #6b6459;
-  --line: #e4e0d8;
-  --accent: #b3452b;
-  --accent-soft: #f6e7e2;
-  --es: #8a4b12;
-  --radius: 12px;
+  color-scheme: light dark;
+
+  /* Палитра: крем, чернила, терракота, олива, шафран */
+  --bg: #f8f3ea;
+  --surface: #fffdf8;
+  --surface-2: #f3ecdf;
+  --ink: #2a2420;
+  --muted: #675c51;
+  --line: #e4d9c8;
+  --line-strong: #cdbfa9;
+
+  --terracotta: #a3402a;
+  --terracotta-ink: #8a3520;
+  --terracotta-soft: #f7e3da;
+  --olive: #56662a;
+  --olive-ink: #46551f;
+  --olive-soft: #e9edd7;
+  --saffron: #c98a2b;
+  --saffron-ink: #74500f;
+  --saffron-soft: #f8ecd3;
+
+  --es: #8a3520;            /* испанские слова в тексте */
+  --wrong: #a3402a;
+  --right: #46551f;
+  --focus: #1f5fbf;
+
+  /* Шрифты: только системные */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, Cambria, serif;
+
+  /* Шкала размеров */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem);
+  --fs-2xl: clamp(1.75rem, 1.35rem + 1.9vw, 2.625rem);
+
+  /* Отступы */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow: 0 1px 2px rgb(60 40 20 / 0.06), 0 4px 14px rgb(60 40 20 / 0.06);
+
   --measure: 44rem;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --gutter: 1rem;
+  --toc-h: 3.25rem;          /* высота липкого оглавления на телефоне */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #171613;
-    --surface: #201e1a;
-    --text: #ece8e0;
-    --muted: #a49c8f;
-    --line: #34302a;
-    --accent: #e37b5c;
-    --accent-soft: #2e211c;
-    --es: #e2a668;
+    --bg: #191613;
+    --surface: #221e1a;
+    --surface-2: #2b2621;
+    --ink: #efe8dd;
+    --muted: #b6aa99;
+    --line: #3a332b;
+    --line-strong: #4f463b;
+
+    --terracotta: #ec8e70;
+    --terracotta-ink: #f2a587;
+    --terracotta-soft: #3a241c;
+    --olive: #b9c77f;
+    --olive-ink: #c8d493;
+    --olive-soft: #2a2f1d;
+    --saffron: #e2b35e;
+    --saffron-ink: #ecc77f;
+    --saffron-soft: #382c17;
+
+    --es: #f2a587;
+    --wrong: #f2a587;
+    --right: #c8d493;
+    --focus: #8ab4ff;
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px rgb(0 0 0 / 0.25);
   }
 }
+
+/* ---------------------------------------------------------------
+   2. База
+   --------------------------------------------------------------- */
 
 *,
 *::before,
@@ -36,371 +105,1400 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   margin: 0;
-  padding: 1.25rem 1rem 3rem;
   background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  font-size: 1rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
   line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
-.wrap {
-  max-width: var(--measure);
-  margin: 0 auto;
-}
-
-/* Шапка */
-
-.site-header {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 1.5rem;
-}
-
-.site-header h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.5rem;
-  line-height: 1.25;
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  line-height: 1.2;
   letter-spacing: -0.01em;
-}
-
-.site-header .subtitle {
+  text-wrap: balance;
   margin: 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
 }
 
-.site-header a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* Список уроков */
-
-.lessons {
-  list-style: none;
+p,
+ul,
+ol {
   margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
 }
 
-.lessons li {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 0.9rem 1rem;
+a {
+  color: var(--terracotta-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
-.lessons a {
-  display: block;
-  color: var(--text);
-  text-decoration: none;
+a:hover {
+  text-decoration-thickness: 2px;
 }
 
-.lessons a:hover .lesson-title,
-.lessons a:focus-visible .lesson-title {
-  color: var(--accent);
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-.lesson-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: baseline;
-  font-size: 0.8125rem;
-  color: var(--muted);
-  margin: 0 0 0.15rem;
+[id] {
+  scroll-margin-top: calc(var(--toc-h) + var(--sp-4));
 }
 
-.lesson-date {
-  font-variant-numeric: tabular-nums;
+strong {
+  font-weight: 650;
 }
 
-.lesson-title {
-  margin: 0;
-  font-weight: 600;
-  font-size: 1.0625rem;
-  line-height: 1.35;
-  transition: color 0.15s ease;
-}
-
-.lesson-summary {
-  margin: 0.3rem 0 0;
-  font-size: 0.9375rem;
-  color: var(--muted);
-}
-
-/* Пустое состояние */
-
-.empty {
-  background: var(--accent-soft);
-  border: 1px dashed var(--line);
-  border-radius: var(--radius);
-  padding: 1.5rem 1.25rem;
-  text-align: center;
-}
-
-.empty p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.empty .empty-title {
-  color: var(--text);
-  font-weight: 600;
-  margin-bottom: 0.35rem;
-}
-
-/* Подвал */
-
-.site-footer {
-  margin-top: 2.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
-/* Страница урока */
-
-.lesson-header {
-  margin-bottom: 1.5rem;
-}
-
-.lesson-header h1 {
-  margin: 0.15rem 0 0.35rem;
-  font-size: 1.4375rem;
-  line-height: 1.25;
-}
-
-.lesson-header .lesson-date {
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
-.lesson-page h2 {
-  margin: 2rem 0 0.6rem;
-  font-size: 1.1875rem;
-  line-height: 1.3;
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.lesson-page h3 {
-  margin: 1.25rem 0 0.4rem;
-  font-size: 1rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.lesson-page p {
-  margin: 0.6rem 0;
-}
-
-.lesson-page ul,
-.lesson-page ol {
-  margin: 0.6rem 0;
-  padding-left: 1.25rem;
-}
-
-.lesson-page li {
-  margin: 0.3rem 0;
-}
-
+/* Испанские слова внутри русского текста */
+i[lang="es"],
 em {
   font-style: normal;
+  font-weight: 550;
   color: var(--es);
-  font-weight: 500;
 }
 
-/* Словарь */
-
-.vocab {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 0.6rem 0 1rem;
-  font-size: 0.9375rem;
-}
-
-.vocab th,
-.vocab td {
-  text-align: left;
-  padding: 0.45rem 0.5rem;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-}
-
-.vocab th {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.vocab td:first-child {
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
   white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--sp-3);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--radius-sm);
   font-weight: 600;
-  color: var(--es);
+  text-decoration: none;
 }
 
-/* Примеры и цитаты */
-
-blockquote {
-  margin: 0.75rem 0;
-  padding: 0.6rem 0.85rem;
-  border-left: 3px solid var(--accent);
-  background: var(--surface);
-  border-radius: 0 8px 8px 0;
+.skip-link:focus {
+  top: var(--sp-3);
 }
 
-blockquote p {
-  margin: 0.2rem 0;
+/* ---------------------------------------------------------------
+   3. Каркас страницы
+   --------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-blockquote .translation {
-  color: var(--muted);
-  font-size: 0.9375rem;
+.container--wide {
+  max-width: calc(66rem + 2 * var(--gutter));
 }
 
-/* Пометки */
-
-.callout {
-  margin: 0.75rem 0;
-  padding: 0.75rem 0.9rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--radius) var(--radius) 0;
-  font-size: 0.9375rem;
-}
-
-.callout p:first-child {
-  margin-top: 0;
-}
-
-.callout p:last-child {
-  margin-bottom: 0;
-}
-
-.tag {
-  display: inline-block;
-  margin-left: 0.3rem;
-  padding: 0.05rem 0.4rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  vertical-align: 0.1em;
-}
-
-.mistake {
-  color: var(--accent);
-}
-
-.correct {
-  color: var(--text);
+.site-bar {
   border-bottom: 1px solid var(--line);
+  background: var(--surface);
 }
 
-/* Ссылки в тексте */
+.site-bar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: 3rem;
+}
 
-.lesson-page a {
-  color: var(--accent);
-  text-underline-offset: 2px;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: var(--surface);
+  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  font-weight: 800;
 }
 
 .back-link {
-  display: inline-block;
-  margin-bottom: 0.5rem;
-  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 2.75rem;
+  padding-inline: var(--sp-2);
+  margin-inline-end: calc(-1 * var(--sp-2));
   color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 550;
   text-decoration: none;
 }
 
 .back-link:hover {
-  color: var(--accent);
+  color: var(--terracotta-ink);
 }
 
-/* Словарь урока: слово + транскрипция, значение + пример */
-
-.vocab--lesson td:first-child {
-  white-space: normal;
+.site-footer {
+  margin-top: var(--sp-7);
+  padding-block: var(--sp-5) var(--sp-6);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-sm);
 }
 
-.vocab .tr {
-  display: block;
-  font-weight: 400;
-  font-size: 0.8125rem;
+.site-footer p + p {
+  margin-top: var(--sp-2);
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------
+   4. Компоненты общего назначения
+   --------------------------------------------------------------- */
+
+/* Карточка */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-4);
+  box-shadow: var(--shadow);
+}
+
+/* Бейджи и чипы */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.badge--level {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--surface);
+}
+
+.badge--book {
+  background: var(--saffron-soft);
+  border-color: transparent;
+  color: var(--saffron-ink);
+}
+
+.badge--topic {
+  background: var(--olive-soft);
+  border-color: transparent;
+  color: var(--olive-ink);
+}
+
+/* Пометки */
+.callout {
+  position: relative;
+  margin-block: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border-inline-start: 4px solid var(--line-strong);
+  font-size: var(--fs-sm);
+}
+
+.callout > * + * {
+  margin-top: var(--sp-2);
+}
+
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.callout-title::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.callout--mistake {
+  background: var(--terracotta-soft);
+  border-color: var(--terracotta);
+}
+
+.callout--mistake .callout-title {
+  color: var(--terracotta-ink);
+}
+
+.callout--tip {
+  background: var(--olive-soft);
+  border-color: var(--olive);
+}
+
+.callout--tip .callout-title {
+  color: var(--olive-ink);
+}
+
+.callout--important {
+  background: var(--saffron-soft);
+  border-color: var(--saffron);
+}
+
+.callout--important .callout-title {
+  color: var(--saffron-ink);
+}
+
+.callout--note {
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+  border-inline-start-width: 4px;
+  border-inline-start-style: solid;
   color: var(--muted);
 }
 
-.vocab .example {
+.callout--note .callout-title {
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------
+   5. Главная: шапка и карточки уроков
+   --------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--sp-6) var(--sp-5);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--terracotta-soft) 0%, transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, var(--saffron-soft) 0%, transparent 60%),
+    var(--bg);
+}
+
+.hero::after {
+  /* полоска цвета черепицы и шафрана */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--terracotta) 0 60%, var(--saffron) 60% 80%, var(--olive) 80% 100%);
+}
+
+.hero .container {
+  position: relative;
+}
+
+.eyebrow {
+  color: var(--terracotta-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-2xl);
+}
+
+.hero-lead {
+  margin-top: var(--sp-3);
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+
+.hero-deco {
+  position: absolute;
+  inset-inline-end: -1.5rem;
+  top: -1rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  color: var(--terracotta);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+  margin-bottom: var(--sp-4);
+}
+
+.section-head h2 {
+  font-size: var(--fs-xl);
+}
+
+.section-head .count {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.lesson-list {
+  display: grid;
+  gap: var(--sp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-card {
+  position: relative;
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + 4px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.lesson-card::before {
+  content: "";
+  position: absolute;
+  inset: var(--sp-4) auto var(--sp-4) 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--terracotta);
+}
+
+.lesson-card:hover {
+  border-color: var(--line-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-card:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.lesson-card:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.lesson-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.lesson-card-meta time {
+  color: var(--terracotta-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-card h3 {
+  font-size: var(--fs-lg);
+}
+
+.lesson-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* вся карточка кликабельна */
+.lesson-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.lesson-card h3 a:focus-visible {
+  outline: none;
+}
+
+.lesson-card:hover h3 a {
+  color: var(--terracotta-ink);
+}
+
+.lesson-card-summary {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.lesson-card-more {
+  color: var(--terracotta-ink);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+}
+
+/* Пустое состояние: видно, только когда в списке нет уроков */
+.empty-state {
+  display: none;
+  padding: var(--sp-6) var(--sp-5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.lesson-list:not(:has(li)) + .empty-state {
   display: block;
-  margin-top: 0.25rem;
-  font-weight: 500;
+}
+
+.empty-state-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.empty-state p + p {
+  margin-top: var(--sp-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---------------------------------------------------------------
+   6. Страница урока
+   --------------------------------------------------------------- */
+
+.lesson-hero {
+  padding-block: var(--sp-5) var(--sp-5);
+}
+
+.lesson-hero h1 {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-2xl);
+}
+
+.lesson-hero .badges {
+  margin-top: var(--sp-4);
+}
+
+.lesson-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin-top: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.lesson-layout {
+  display: block;
+}
+
+.lesson-main {
+  min-width: 0;
+}
+
+/* Оглавление: на телефоне — липкая лента разделов */
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin-inline: calc(-1 * var(--gutter));
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: saturate(1.4) blur(8px);
+  backdrop-filter: saturate(1.4) blur(8px);
+}
+
+.toc-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.toc > ol {
+  display: flex;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-2) var(--gutter);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.toc > ol::-webkit-scrollbar {
+  display: none;
+}
+
+.toc > ol > li {
+  flex: none;
+}
+
+.toc > ol > li > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.toc a[aria-current="true"] {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--surface);
+}
+
+.toc-sub {
+  display: none;
+}
+
+/* Разделы урока */
+.lesson-section {
+  margin-top: var(--sp-6);
+}
+
+.lesson-section > h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-xl);
+}
+
+.lesson-section > h2::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 1.4em;
+  border-radius: 3px;
+  background: var(--terracotta);
+}
+
+.subsection {
+  margin-top: var(--sp-5);
+}
+
+.subsection > h3 {
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-lg);
+}
+
+.prose > * + * {
+  margin-top: var(--sp-3);
+}
+
+.prose ul,
+.prose ol {
+  padding-inline-start: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: var(--sp-2);
+}
+
+/* «Кратко» */
+.summary {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-4);
+  box-shadow: var(--shadow);
+}
+
+.summary h2 {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--sp-3);
+}
+
+.summary ul {
+  display: grid;
+  gap: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.summary li {
+  position: relative;
+  padding-inline-start: 1.5rem;
+}
+
+.summary li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.55em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+  background: var(--saffron);
+  transform: rotate(45deg);
+}
+
+/* Словарь: карточки «слово — транскрипция — перевод — пример» */
+.vocab {
+  display: grid;
+  gap: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-2);
+}
+
+.entry-word {
   color: var(--es);
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.vocab .example-ru {
-  display: block;
-  font-size: 0.8125rem;
+.entry-tr {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.entry-tr::before {
+  content: "[";
+}
+
+.entry-tr::after {
+  content: "]";
+}
+
+.entry-ru {
+  font-size: var(--fs-md);
+}
+
+.entry-ex {
+  display: grid;
+  gap: 0.1rem;
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-2);
+  border-top: 1px dashed var(--line);
+  font-size: var(--fs-sm);
+}
+
+/* Примеры: испанская фраза + перевод */
+.ex-es {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.ex-ru {
   color: var(--muted);
 }
 
-/* Таблица спряжения */
+.sep {
+  /* тире между фразой и переводом: видно только при копировании и в скринридере */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
-.conj {
+.examples {
+  display: grid;
+  gap: 0;
+  margin-block: var(--sp-4);
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--saffron);
+  border-radius: var(--radius-sm);
+}
+
+.examples > li {
+  display: grid;
+  gap: 0.1rem;
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.examples > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.examples-note {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.examples > li.examples-note {
+  display: block;
+  background: var(--surface-2);
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
+/* Грамматика */
+.topic {
+  margin-top: var(--sp-5);
+  margin-inline: calc(-1 * var(--sp-2));
+  padding: var(--sp-4) var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.topic > h3 {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-lg);
+}
+
+.topic-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding-inline: 0.35rem;
+  border-radius: 50%;
+  background: var(--terracotta-soft);
+  color: var(--terracotta-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+}
+
+.topic-title {
+  padding-top: 0.2rem;
+}
+
+.topic-es {
+  color: var(--es);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.topic .examples,
+.topic .entry,
+.topic .table-wrap {
+  background: var(--bg);
+}
+
+.block-label {
+  margin-bottom: var(--sp-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rule {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.rule > * + * {
+  margin-top: var(--sp-3);
+}
+
+.topic > * + * {
+  margin-top: var(--sp-4);
+}
+
+.topic > h3 + * {
+  margin-top: 0;
+}
+
+.topic .callout {
+  margin-block: var(--sp-4) 0;
+}
+
+/* Чередования корня */
+.patterns {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.pattern {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.pattern strong {
+  display: inline-block;
+  margin-inline-end: 0.15em;
+  padding: 0 0.45rem;
+  border-radius: 6px;
+  background: var(--olive-soft);
+  color: var(--olive-ink);
+  font-weight: 800;
+}
+
+/* Порядковые числительные */
+.ordinals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+  padding: 0;
+  list-style: none;
+  counter-reset: ord;
+}
+
+.ordinals li {
+  counter-increment: ord;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--es);
+  font-weight: 600;
+}
+
+.ordinals li::before {
+  content: counter(ord) ".";
+  min-width: 1.6em;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ошибки: неверно → верно */
+.mistakes {
+  display: grid;
+  gap: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.mistakes li {
+  line-height: 1.55;
+}
+
+.wrong {
+  color: var(--wrong);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--wrong) 60%, transparent);
+}
+
+.right {
+  color: var(--right);
+  font-weight: 650;
+}
+
+.right::before {
+  content: "✓ ";
+  font-weight: 800;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+/* Таблицы */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.table {
   width: 100%;
   border-collapse: collapse;
-  margin: 0.6rem 0 1rem;
-  font-size: 0.9375rem;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
 }
 
-.conj th,
-.conj td {
-  text-align: left;
-  padding: 0.4rem 0.5rem;
-  border-bottom: 1px solid var(--line);
+.table caption {
+  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+  caption-side: top;
+  text-align: start;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--fs-sm);
 }
 
-.conj th {
-  font-size: 0.75rem;
-  text-transform: uppercase;
+.table th,
+.table td {
+  padding: 0.55rem var(--sp-3);
+  text-align: start;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+
+.table thead th {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--muted);
-  font-weight: 600;
+  text-transform: uppercase;
 }
 
-.conj td:first-child {
-  color: var(--muted);
-  width: 42%;
+.table thead th[lang="es"] {
+  color: var(--es);
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
-.conj td:last-child {
+.table tbody th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.table td[lang="es"],
+.table tbody[lang="es"] td,
+.table .es {
   color: var(--es);
   font-weight: 600;
 }
 
-@media (min-width: 40rem) {
+/* выделение изменённой формы */
+.table mark {
+  background: var(--saffron-soft);
+  color: inherit;
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset 0 -2px 0 var(--saffron);
+  padding: 0 0.1em;
+}
+
+/* Таблица-стопка: на узком экране строка превращается в карточку */
+@media (max-width: 35.99rem) {
+  .table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .table--stack tr {
+    display: grid;
+    gap: 0.15rem;
+    padding: var(--sp-3);
+    border-top: 1px solid var(--line);
+  }
+
+  .table--stack th,
+  .table--stack td {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: var(--sp-2);
+    padding: 0;
+    border: 0;
+  }
+
+  .table--stack tbody th {
+    display: block;
+    margin-bottom: 0.1rem;
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .table--stack [data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding-top: 0.15em;
+  }
+}
+
+/* Фразы */
+.phrases {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.phrases > li {
+  display: grid;
+  gap: 0.1rem;
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.phrases > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.phrases .ex-es {
+  font-size: var(--fs-md);
+}
+
+.phrases .ex-ru {
+  font-size: var(--fs-sm);
+}
+
+/* Домашнее задание */
+.homework {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.homework .callout {
+  margin: 0;
+}
+
+.checklist {
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  padding-inline-start: 1.85rem;
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--olive);
+  border-radius: 5px;
+}
+
+.card > h3 {
+  font-size: var(--fs-md);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.card > p + p,
+.card > h3 + p {
+  margin-top: var(--sp-2);
+}
+
+/* «Наверх» */
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------
+   7. Широкие экраны
+   --------------------------------------------------------------- */
+
+@media (min-width: 36rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+
+  .vocab {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ordinals {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .patterns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topic,
+  .summary {
+    margin-inline: 0;
+    padding: var(--sp-5);
+  }
+
+  .hero {
+    padding-block: var(--sp-7) var(--sp-6);
+  }
+
+  .hero-deco {
+    width: 12rem;
+    height: 12rem;
+    inset-inline-end: -4rem;
+    top: -1.5rem;
+  }
+
+  .lesson-card {
+    padding: var(--sp-5) var(--sp-5) var(--sp-5) calc(var(--sp-5) + 4px);
+  }
+
+  .lesson-card::before {
+    inset-block: var(--sp-5);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --toc-h: 0rem;
+  }
+
+  .lesson-layout {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, var(--measure));
+    column-gap: var(--sp-7);
+    justify-content: center;
+    align-items: start;
+  }
+
+  .lesson-hero {
+    grid-column: 2;
+    grid-row: 1;
+    padding-block-start: var(--sp-6);
+  }
+
+  .lesson-main {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* оглавление становится боковой колонкой */
+  .toc {
+    grid-column: 1;
+    grid-row: 2;
+    top: var(--sp-5);
+    margin: var(--sp-6) 0 0;
+    max-height: calc(100vh - 2 * var(--sp-5));
+    overflow-y: auto;
+    background: none;
+    border: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .toc-title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    margin-bottom: var(--sp-3);
+    font-family: var(--font-sans);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .toc > ol {
+    display: grid;
+    gap: var(--sp-1);
+    padding: 0;
+    overflow: visible;
+    border-inline-start: 2px solid var(--line);
+  }
+
+  .toc > ol > li > a,
+  .toc-sub a {
+    display: block;
+    min-height: 0;
+    margin-inline-start: -2px;
+    padding: 0.3rem var(--sp-3);
+    border: 0;
+    border-inline-start: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+    white-space: normal;
+  }
+
+  .toc-sub {
+    display: grid;
+    margin: 0 0 var(--sp-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc-sub a {
+    padding-inline-start: var(--sp-5);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--terracotta-ink);
+  }
+
+  .toc a[aria-current="true"] {
+    background: none;
+    color: var(--terracotta-ink);
+    border-inline-start-color: var(--terracotta);
+  }
+
+  .lesson-main > .lesson-section:first-child {
+    margin-top: var(--sp-6);
+  }
+}
+
+/* ---------------------------------------------------------------
+   8. Печать
+   --------------------------------------------------------------- */
+
+@media print {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #f4f4f4;
+    --ink: #000;
+    --muted: #444;
+    --line: #bbb;
+    --es: #6b2414;
+    --shadow: none;
+    --toc-h: 0rem;
+    color-scheme: light;
+  }
+
   body {
-    padding: 2rem 1.5rem 4rem;
+    font-size: 11pt;
   }
 
-  .site-header h1 {
-    font-size: 1.75rem;
+  .skip-link,
+  .toc,
+  .site-bar,
+  .to-top,
+  .hero-deco,
+  .lesson-card-more {
+    display: none !important;
   }
 
-  .lesson-header h1 {
-    font-size: 1.75rem;
+  .lesson-layout {
+    display: block;
+  }
+
+  .hero,
+  .lesson-hero {
+    background: none;
+    padding-block: 0 var(--sp-4);
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .topic,
+  .summary,
+  .card,
+  .lesson-card {
+    box-shadow: none;
+  }
+
+  .entry,
+  .examples > li,
+  .phrases > li,
+  .callout,
+  .table-wrap,
+  .pattern,
+  .lesson-card {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .vocab {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }

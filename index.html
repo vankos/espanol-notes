@@ -5,30 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Конспекты уроков испанского</title>
   <meta name="description" content="Конспекты уроков испанского языка: новые слова, грамматика, фразы и домашнее задание.">
+  <meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191613" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23a3402a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='%23fffdf8'%3E%C3%91%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="wrap">
-    <header class="site-header">
+  <a class="skip-link" href="#content">К списку уроков</a>
+
+  <header class="hero">
+    <div class="container">
+      <svg class="hero-deco" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="3">
+          <circle cx="50" cy="50" r="18"/>
+          <path d="M50 8v14M50 78v14M8 50h14M78 50h14M20 20l10 10M70 70l10 10M80 20L70 30M30 70L20 80"/>
+        </g>
+      </svg>
+      <p class="eyebrow">Español en marcha 1 · A1</p>
       <h1>Конспекты уроков испанского</h1>
-      <p class="subtitle">Учебник «Español en marcha 1», уровень A1. Объяснения по-русски, примеры на испанском.</p>
-    </header>
+      <p class="hero-lead">Учебник «<span lang="es">Español en marcha 1</span>», уровень A1. Объяснения по-русски, примеры на испанском.</p>
+    </div>
+  </header>
 
-    <main>
-      <ul class="lessons">
-        <li>
-          <a href="lessons/2026-11-30-reflexivos-casa.html">
-            <p class="lesson-meta"><span class="lesson-date">30 ноября 2026</span></p>
-            <p class="lesson-title">Возвратные глаголы, предлоги времени и жильё</p>
-            <p class="lesson-summary">Распорядок дня, неправильные глаголы, por/de/a, жильё и комнаты, порядковые числительные.</p>
-          </a>
-        </li>
-      </ul>
-    </main>
+  <main id="content" class="container">
+    <div class="section-head">
+      <h2 id="lessons-h">Уроки</h2>
+      <p class="count">от новых к старым</p>
+    </div>
 
-    <footer class="site-footer">
+    <ol class="lesson-list" aria-labelledby="lessons-h">
+      <li class="lesson-card">
+        <p class="lesson-card-meta"><time datetime="2026-11-30">30 ноября 2026</time><span>≈ 12 мин чтения</span></p>
+        <h3><a href="lessons/2026-11-30-reflexivos-casa.html">Возвратные глаголы, предлоги времени и жильё</a></h3>
+        <ul class="badges" aria-label="Темы">
+          <li class="badge badge--topic">Возвратные глаголы</li>
+          <li class="badge badge--topic">Предлоги времени</li>
+          <li class="badge badge--topic">Жильё</li>
+        </ul>
+        <p class="lesson-card-summary">Распорядок дня, неправильные глаголы, por/de/a, жильё и комнаты, порядковые числительные.</p>
+        <p class="lesson-card-more" aria-hidden="true">Читать конспект →</p>
+      </li>
+    </ol>
+
+    <div class="empty-state">
+      <p class="empty-state-title">Пока нет конспектов</p>
+      <p>Первый урок появится здесь сразу после занятия.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
       <p>Конспекты оформлены для чтения с телефона. Личные записи уроков не публикуются.</p>
-    </footer>
-  </div>
+    </div>
+  </footer>
 </body>
 </html>

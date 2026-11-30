@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ШАБЛОН УРОКА. Скопируйте в lessons/YYYY-MM-DD-<тема>.html, замените всё в [квадратных скобках]
+       и удалите строку robots ниже. Описание классов — в AUTHORING.md. -->
+  <meta name="robots" content="noindex">
+  <title>Урок [ДД месяца ГГГГ] — [тема]</title>
+  <meta name="description" content="Конспект урока испанского [ДД месяца ГГГГ]: [темы через запятую].">
+  <meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191613" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23a3402a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='%23fffdf8'%3E%C3%91%3C/text%3E%3C/svg%3E">
+  <!-- Шаблон лежит в templates/, урок — в lessons/: оба на одном уровне, пути ../ не меняются -->
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержанию</a>
+
+  <header class="site-bar">
+    <div class="container container--wide">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Ñ</span> Конспекты испанского</a>
+      <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> Все уроки</a>
+    </div>
+  </header>
+
+  <main id="content" class="container container--wide">
+    <article class="lesson-layout" aria-labelledby="lesson-title">
+      <header class="lesson-hero">
+        <p class="eyebrow">Урок · <time datetime="[ГГГГ-ММ-ДД]">[ДД месяца ГГГГ]</time></p>
+        <h1 id="lesson-title">[Заголовок урока]</h1>
+        <ul class="badges" aria-label="Уровень и темы">
+          <li class="badge badge--level">A1</li>
+          <li class="badge badge--book" lang="es">Español en marcha 1</li>
+          <li class="badge badge--topic">[Тема 1]</li>
+          <li class="badge badge--topic">[Тема 2]</li>
+        </ul>
+        <p class="lesson-facts"><span>[N] слов</span><span>[N] темы грамматики</span><span>≈ [N] мин чтения</span></p>
+      </header>
+
+      <!-- Оглавление: каждый href должен совпадать с id раздела ниже -->
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 class="toc-title" id="toc-title">Содержание</h2>
+        <ol>
+          <li><a href="#kratko">Кратко</a></li>
+          <li>
+            <a href="#slova">Слова</a>
+            <ol class="toc-sub">
+              <li><a href="#slova-[группа]">[Группа слов]</a></li>
+            </ol>
+          </li>
+          <li>
+            <a href="#grammatika">Грамматика</a>
+            <ol class="toc-sub">
+              <li><a href="#gram-[тема]">[Тема грамматики]</a></li>
+            </ol>
+          </li>
+          <li><a href="#frazy">Фразы</a></li>
+          <li><a href="#dz">Домашнее задание</a></li>
+        </ol>
+      </nav>
+
+      <div class="lesson-main">
+        <!-- 1. Кратко -->
+        <section class="summary lesson-section" id="kratko" aria-labelledby="kratko-h">
+          <h2 id="kratko-h">Кратко об уроке</h2>
+          <ul>
+            <li>[Что прошли, испанские слова — в <i lang="es">i lang="es"</i>.]</li>
+          </ul>
+        </section>
+
+        <!-- 2. Слова: одна подгруппа = section.subsection + ul.vocab -->
+        <section class="lesson-section" id="slova" aria-labelledby="slova-h">
+          <h2 id="slova-h">Новые слова и выражения</h2>
+
+          <section class="subsection" id="slova-[группа]" aria-labelledby="slova-[группа]-h">
+            <h3 id="slova-[группа]-h">[Группа слов]</h3>
+            <ul class="vocab">
+              <li class="entry">
+                <p class="entry-head"><span class="entry-word" lang="es">[palabra]</span> <span class="entry-tr" title="Транскрипция">[транскри́пция]</span></p>
+                <p class="entry-ru">[перевод]</p>
+                <p class="entry-ex"><span class="ex-es" lang="es">[Ejemplo.]</span><span class="sep"> — </span><span class="ex-ru">[Перевод примера.]</span></p>
+              </li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- 3. Грамматика: одна тема = section.topic -->
+        <section class="lesson-section" id="grammatika" aria-labelledby="grammatika-h">
+          <h2 id="grammatika-h">Грамматика</h2>
+
+          <section class="topic" id="gram-[тема]" aria-labelledby="gram-[тема]-h">
+            <h3 id="gram-[тема]-h"><span class="topic-num">1<span class="sr-only">.</span></span> <span class="topic-title">[Тема] <span class="topic-es" lang="es">([nombre])</span></span></h3>
+
+            <div class="rule prose">
+              <p class="block-label">Правило</p>
+              <p>[Объяснение правила.]</p>
+            </div>
+
+            <!-- Таблица спряжения. Для таблиц с длинным текстом добавьте класс table--stack и data-label у td -->
+            <div class="table-wrap">
+              <table class="table">
+                <caption>Спряжение: <i lang="es">[verbo]</i></caption>
+                <thead>
+                  <tr><th scope="col">Кто</th><th scope="col" lang="es">[verbo]</th></tr>
+                </thead>
+                <tbody lang="es">
+                  <tr><th scope="row">yo</th><td>[forma]</td></tr>
+                  <tr><th scope="row">tú</th><td>[forma]</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <p class="block-label">Примеры</p>
+              <ul class="examples">
+                <li><span class="ex-es" lang="es">[Ejemplo.]</span><span class="sep"> — </span><span class="ex-ru">[Перевод.]</span></li>
+                <li class="examples-note">[Необязательный комментарий к примерам.]</li>
+              </ul>
+            </div>
+
+            <aside class="callout callout--mistake" aria-label="Частые ошибки">
+              <p class="callout-title">Частые ошибки</p>
+              <ul class="mistakes">
+                <li><span class="wrong" lang="es">*[ошибка]</span> → <span class="right" lang="es">[правильно]</span> <span class="hint">[почему]</span></li>
+              </ul>
+            </aside>
+
+            <aside class="callout callout--tip" aria-label="Дополнительно">
+              <p><strong>Дополнительно.</strong> [Полезное дополнение.]</p>
+            </aside>
+          </section>
+        </section>
+
+        <!-- 4. Фразы -->
+        <section class="lesson-section" id="frazy" aria-labelledby="frazy-h">
+          <h2 id="frazy-h">Полезные фразы</h2>
+          <ul class="phrases">
+            <li><span class="ex-es" lang="es">[¿Frase?]</span><span class="sep"> — </span><span class="ex-ru">[Перевод?]</span></li>
+          </ul>
+        </section>
+
+        <!-- 5. Домашнее задание -->
+        <section class="lesson-section" id="dz" aria-labelledby="dz-h">
+          <h2 id="dz-h">Домашнее задание</h2>
+          <div class="homework">
+            <div class="card">
+              <h3>Задание</h3>
+              <p>[Текст задания.]</p>
+            </div>
+
+            <div class="card">
+              <h3>Что повторить:</h3>
+              <ul class="checklist">
+                <li>[пункт];</li>
+              </ul>
+            </div>
+
+            <aside class="callout callout--note" aria-label="О записи">
+              <p><strong>О записи.</strong> [Пометки о качестве записи, если нужны.]</p>
+            </aside>
+          </div>
+          <p><a class="to-top" href="#content"><span aria-hidden="true">↑</span> Наверх</a></p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container container--wide">
+      <p>Конспект урока «<span lang="es">Español en marcha 1</span>», [ДД месяца ГГГГ]. <a href="../index.html">Все уроки</a>.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/toc.js" defer></script>
+</body>
+</html>
