@@ -1227,6 +1227,38 @@ em {
   font-size: var(--fs-sm);
 }
 
+/* Шутки и истории профессора (необязательный раздел) */
+.jokes {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.joke {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--terracotta);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.joke-quote {
+  margin: 0;
+}
+
+.joke-quote .ex-es {
+  font-size: var(--fs-md);
+}
+
+.joke-ru {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
 /* Домашнее задание */
 .homework {
   display: grid;

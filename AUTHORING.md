@@ -31,6 +31,7 @@ body
 │        ├─ section.lesson-section#slova      → section.subsection#slova-* → ul.vocab
 │        ├─ section.lesson-section#grammatika → section.topic#gram-*
 │        ├─ section.lesson-section#frazy      → ul.phrases
+│        ├─ section.lesson-section#shutki     → ul.jokes (необязательно)
 │        └─ section.lesson-section#dz         → div.homework
 └─ footer.site-footer
 ```
@@ -58,6 +59,7 @@ body
 | Ошибки | `aside.callout.callout--mistake` > `p.callout-title` + `ul.mistakes > li` с `span.wrong` → `span.right` и `span.hint` |
 | Пометки | `aside.callout` + `callout--tip` (дополнительно), `callout--important` (важно), `callout--note` (служебное) |
 | Фразы | `ul.phrases > li` (пара `ex-es`/`ex-ru`) |
+| Шутки и истории профессора (необязательно) | `section.lesson-section#shutki` → `ul.jokes > li.joke` (`p.joke-quote` с `span.ex-es`, `p.joke-ru`); только дословные цитаты |
 | Домашнее задание | `div.homework` > `div.card` (`h3` + текст или `ul.checklist`) |
 
 `span.sep` с тире визуально скрыт, но остаётся при копировании текста и для
@@ -79,6 +81,16 @@ body
 
 Время чтения — примерно число слов на странице / 180, с округлением. Если в
 списке нет ни одного `li`, автоматически показывается блок `.empty-state`.
+
+## Шутки и истории профессора
+
+Раздел `#shutki` необязателен. Включайте его, только если в записи урока
+действительно прозвучала шутка, анекдот или история из жизни преподавателя,
+а не объяснение материала и не бытовая реплика. Цитата — дословно из
+расшифровки, в `p.joke-quote`; перевод и короткое пояснение — в `p.joke-ru`.
+Пересказывать и дополнять нельзя, неразборчивое место не включайте. Нет
+материала — нет раздела и его пункта в оглавлении, пустую заглушку не
+оставляйте.
 
 ## Цвета и тёмная тема
 
