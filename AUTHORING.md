@@ -31,6 +31,7 @@ body
 │        ├─ section.lesson-section#slova      → section.subsection#slova-* → ul.vocab
 │        ├─ section.lesson-section#grammatika → section.topic#gram-*
 │        ├─ section.lesson-section#frazy      → ul.phrases
+│        ├─ section.lesson-section#org        → ul.org-list (необязательно)
 │        ├─ section.lesson-section#shutki     → ul.jokes (необязательно)
 │        └─ section.lesson-section#dz         → div.homework
 └─ footer.site-footer
@@ -59,6 +60,7 @@ body
 | Ошибки | `aside.callout.callout--mistake` > `p.callout-title` + `ul.mistakes > li` с `span.wrong` → `span.right` и `span.hint` |
 | Пометки | `aside.callout` + `callout--tip` (дополнительно), `callout--important` (важно), `callout--note` (служебное) |
 | Фразы | `ul.phrases > li` (пара `ex-es`/`ex-ru`) |
+| Организационные вопросы (необязательно) | `section.lesson-section#org` → `ul.org-list > li` с текстом объявления; при полезности — таймкод в тексте |
 | Шутки и истории профессора (необязательно) | `section.lesson-section#shutki` → `ul.jokes > li.joke` (`p.joke-quote` с `span.ex-es`, `p.joke-ru`); только дословные цитаты |
 | Домашнее задание | `div.homework` > `div.card` (`h3` + текст или `ul.checklist`) |
 
@@ -81,6 +83,34 @@ body
 
 Время чтения — примерно число слов на странице / 180, с округлением. Если в
 списке нет ни одного `li`, автоматически показывается блок `.empty-state`.
+
+## Организационные вопросы
+
+Раздел `#org` необязателен. Включайте его, только если в записи урока
+действительно прозвучали организационные объявления или договорённости
+преподавателя с группой: пропуски и переносы занятий, время и формат следующих
+занятий, оплата, материалы и учебники, праздники, сроки и сдача заданий, что
+взять на урок. Только подтверждённое аудио с достаточной разборчивостью; если
+полезно, укажите в пункте таймкод эпизода.
+
+Сюда не переносят домашнее задание (оно в `#dz`), учебное содержание,
+объяснения и примеры, вопросы по испанскому, общие разговоры, бытовые истории
+и случайные фразы; учебные договорённости остаются в основном тексте. Нет
+подтверждённого организационного материала — нет раздела и его пункта в
+оглавлении, пустой заголовок и заглушку не оставляйте.
+
+Разметка: `section.lesson-section#org` → `h2` + `ul.org-list > li`. Пункт —
+краткое объявление по-русски; необязательный зачин вроде
+`<strong>Когда / к какому сроку</strong> —` помогает быстро найти нужное:
+
+```html
+<section class="lesson-section" id="org" aria-labelledby="org-h">
+  <h2 id="org-h">Организационные вопросы</h2>
+  <ul class="org-list">
+    <li><strong>[Когда / к какому сроку]</strong> — [что объявлено или о чём договорились].</li>
+  </ul>
+</section>
+```
 
 ## Шутки и истории профессора
 

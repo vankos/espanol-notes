@@ -1227,6 +1227,24 @@ em {
   font-size: var(--fs-sm);
 }
 
+/* Организационные вопросы (необязательный раздел) */
+.org-list {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-list > li {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--olive);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
 /* Шутки и истории профессора (необязательный раздел) */
 .jokes {
   display: grid;
@@ -1521,6 +1539,7 @@ em {
   .entry,
   .examples > li,
   .phrases > li,
+  .org-list > li,
   .callout,
   .table-wrap,
   .pattern,
